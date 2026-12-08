@@ -1,354 +1,1348 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NexaEarn | Premium Earning</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d35">
+
+<title>NexaEarn - Your Earning Space</title>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-:root{
- --bg:#090817;
- --panel:#17132e;
- --purple:#9b5cff;
- --pink:#ff4fc8;
- --blue:#36c9ff;
- --gold:#ffd66b;
- --text:#fff;
- --muted:#aaa5c5;
+<style>
+
+:root {
+    --bg: #100824;
+    --card: #21133f;
+    --purple: #9b5cff;
+    --pink: #ff55bd;
+    --white: #ffffff;
+    --muted: #b7a8d3;
+    --green: #43e6a1;
 }
-*{box-sizing:border-box}
-body{
- margin:0;
- background:radial-gradient(ellipse at 10% 0%,#33205f 0%,transparent 40%),
- radial-gradient(ellipse at 100% 40%,#29134a 0%,transparent 40%),var(--bg);
- color:var(--text);
- font-family:Inter,Arial,sans-serif;
- padding-bottom:100px;
- min-height:100vh;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-button{font-family:inherit;cursor:pointer}
-.header{padding:22px 18px 18px}
-.top{display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#c58aff}
-.avatar{
- width:43px;height:43px;border-radius:15px;
- display:grid;place-items:center;font-size:23px;
- background:linear-gradient(135deg,#b45cff,#ff55bd);
- box-shadow:0 0 22px #b45cff66;
+
+body {
+    background:
+        radial-gradient(circle at 10% 0%, #54268a 0%, transparent 35%),
+        radial-gradient(circle at 90% 20%, #66245e 0%, transparent 30%),
+        var(--bg);
+
+    color: white;
+    font-family: 'Hind Siliguri', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 100px;
 }
-.welcome{color:#c5bddf;font-size:12px;margin-top:24px}
-.greeting{font-size:22px;font-weight:800;margin-top:5px}
-.balance{
- position:relative;overflow:hidden;margin-top:20px;padding:22px;
- border-radius:25px;
- background:linear-gradient(120deg,#7139cf,#a43ed3 48%,#ed4cb0);
- border:1px solid #ffffff55;
- box-shadow:0 12px 35px #a13de944,inset 0 1px #ffffff55;
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
 }
-.balance:before{
- content:"";position:absolute;width:190px;height:190px;
- border-radius:50%;background:#ffffff17;right:-65px;top:-90px;
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+    padding: 18px;
 }
-.balance:after{
- content:"";position:absolute;width:100px;height:100px;
- border-radius:50%;background:#ffffff12;right:75px;bottom:-75px;
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
 }
-.balance-label{font-size:11px;letter-spacing:1.5px;opacity:.85}
-.amount{font-size:36px;font-weight:900;margin:12px 0 5px}
-.balance-bottom{display:flex;justify-content:space-between;align-items:center}
-.balance-bottom small{font-size:11px;opacity:.85}
-.balance-actions{display:flex;gap:10px;margin-top:20px}
-.balance-actions button{
- flex:1;border:1px solid #ffffff55;border-radius:13px;
- padding:12px;background:#ffffff20;color:white;font-weight:800;
- backdrop-filter:blur(10px)
+
+.logo {
+    font-family: Manrope, sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
 }
-.balance-actions button:first-child{background:white;color:#7833b5}
-.container{padding:0 17px}
-.section-title{
- display:flex;align-items:center;justify-content:space-between;
- font-size:16px;font-weight:800;margin:25px 0 14px
+
+.logo span {
+    background: linear-gradient(90deg, #b47aff, #ff65ca);
+    -webkit-background-clip: text;
+    color: transparent;
 }
-.section-title small{font-size:11px;color:var(--muted);font-weight:500}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{
- background:linear-gradient(145deg,#211b3c,#151128);
- border:1px solid #ffffff13;border-radius:19px;padding:16px;
- box-shadow:0 8px 25px #0003,inset 0 1px #ffffff08;
+
+.profile {
+    width: 43px;
+    height: 43px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #a65cff, #ff55bd);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 5px 20px #b34bff55;
 }
-.stat-icon{
- width:39px;height:39px;border-radius:13px;
- display:grid;place-items:center;font-size:21px;
- background:linear-gradient(135deg,#a45bff55,#ff58c455);
+
+/* WELCOME */
+
+.welcome {
+    margin-bottom: 20px;
 }
-.stat-number{font-size:21px;font-weight:900;margin-top:12px}
-.stat-label{font-size:11px;color:var(--muted);margin-top:4px}
-.banner{
- position:relative;overflow:hidden;margin-top:17px;padding:20px;
- border-radius:21px;
- background:linear-gradient(110deg,#203e94,#6c39c5 55%,#c13b9e);
- border:1px solid #ffffff30;
- box-shadow:0 8px 25px #6232b855;
+
+.welcome small {
+    color: var(--muted);
+    font-size: 14px;
 }
-.banner:after{content:"💎";position:absolute;font-size:65px;right:17px;top:18px;opacity:.8}
-.banner h3{font-size:17px;margin:0 0 8px}
-.banner p{font-size:11px;color:#eee;margin:0;max-width:72%;line-height:1.6}
-.menus{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-.menu{
- text-align:center;padding:16px 5px 14px;
- background:linear-gradient(145deg,#211b3d,#151129);
- border:1px solid #ffffff12;border-radius:18px;
- box-shadow:0 7px 18px #0003;
- cursor:pointer;transition:.2s;
+
+.welcome h2 {
+    font-size: 23px;
+    margin-top: 3px;
 }
-.menu:active{transform:scale(.95)}
-.menu-icon{
- width:48px;height:48px;margin:auto;border-radius:16px;
- display:grid;place-items:center;font-size:25px;
- background:linear-gradient(135deg,#8c50ff55,#f84eb455);
- box-shadow:inset 0 1px #ffffff30;
+
+/* BALANCE CARD */
+
+.balance-card {
+    position: relative;
+    overflow: hidden;
+    padding: 25px 22px;
+    border-radius: 25px;
+
+    background:
+        linear-gradient(130deg, #7136c9, #a43b9b 55%, #ec5ba8);
+
+    box-shadow: 0 12px 35px #a13eea35;
+    margin-bottom: 20px;
 }
-.menu-name{font-size:10px;font-weight:700;margin-top:10px}
-.page{display:none;animation:appear .25s ease}
-.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.item{
- display:flex;justify-content:space-between;align-items:center;
- padding:15px;margin-bottom:11px;border-radius:16px;
- background:linear-gradient(145deg,#211b3d,#151129);
- border:1px solid #ffffff12;
+
+.balance-card::before {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: #ffffff18;
+    right: -60px;
+    top: -70px;
 }
-.item-left{display:flex;align-items:center;gap:12px}
-.item-icon{font-size:24px}
-.item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.primary{
- border:0;border-radius:12px;padding:11px 16px;color:white;
- font-size:11px;font-weight:800;
- background:linear-gradient(120deg,#8d4cff,#e34cbb);
- box-shadow:0 5px 17px #a34bdf55;
+
+.balance-card::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #ffffff12;
+    right: 60px;
+    bottom: -90px;
 }
-.input{
- width:100%;padding:14px;border-radius:13px;
- background:#100d22;border:1px solid #ffffff20;
- color:white;margin:8px 0;font-size:14px;outline:none;
+
+.balance-label {
+    color: #f3dfff;
+    font-size: 14px;
 }
-.input:focus{border-color:#b56cff}
-.notice{
- background:#392c53;border:1px solid #ffffff20;
- border-radius:13px;padding:13px;color:#e8dafa;
- font-size:11px;line-height:1.6;margin-bottom:15px;
+
+.balance {
+    font-family: Manrope, sans-serif;
+    font-size: 35px;
+    font-weight: 800;
+    margin: 8px 0 20px;
+    position: relative;
+    z-index: 1;
 }
-.profile-card{text-align:center;padding:24px}
-.profile-avatar{
- width:75px;height:75px;border-radius:25px;margin:auto;
- display:grid;place-items:center;font-size:38px;
- background:linear-gradient(135deg,#8e4cff,#fa4bb5);
- box-shadow:0 0 30px #a64cff66;
+
+.balance-bottom {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
 }
-.bottom{
- position:fixed;z-index:20;bottom:0;left:0;right:0;
- display:flex;justify-content:space-around;
- background:#100d22ee;backdrop-filter:blur(18px);
- border-top:1px solid #ffffff16;
- padding:10px 2px calc(10px + env(safe-area-inset-bottom));
+
+.balance-bottom small {
+    color: #f6dcff;
 }
-.nav{
- border:0;background:none;color:#89839f;font-size:10px;
- display:flex;flex-direction:column;align-items:center;gap:5px;
- min-width:55px;
+
+.balance-bottom strong {
+    display: block;
+    font-family: Manrope, sans-serif;
+    font-size: 17px;
 }
-.nav span{font-size:21px}
-.nav.active{color:#d49aff;font-weight:900}
-.nav.active span{filter:drop-shadow(0 0 7px #c16cff)}
-.tag{
- display:inline-block;border-radius:20px;padding:5px 9px;
- background:#ffd66b20;color:#ffdc80;font-size:10px;font-weight:800;
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 22px;
 }
-@media(min-width:600px){
- body{max-width:520px;margin:auto;border-left:1px solid #ffffff12;border-right:1px solid #ffffff12}
- .bottom{max-width:520px;left:50%;transform:translateX(-50%)}
+
+.stat-card {
+    background: #ffffff0d;
+    border: 1px solid #ffffff16;
+    border-radius: 19px;
+    padding: 17px;
+    backdrop-filter: blur(12px);
 }
+
+.stat-icon {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.stat-card small {
+    color: var(--muted);
+}
+
+.stat-card h3 {
+    font-family: Manrope, sans-serif;
+    font-size: 20px;
+    margin-top: 4px;
+}
+
+/* SECTION */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 23px 0 13px;
+}
+
+.section-title h3 {
+    font-size: 19px;
+}
+
+.section-title span {
+    color: #d7b5ff;
+    font-size: 13px;
+}
+
+/* DAILY BONUS */
+
+.daily-card {
+    background: linear-gradient(120deg, #35205e, #4c286a);
+    border: 1px solid #a76cff55;
+    padding: 18px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.daily-card h3 {
+    font-size: 17px;
+}
+
+.daily-card p {
+    font-size: 12px;
+    color: #c8b6e9;
+    margin-top: 3px;
+}
+
+.claim-btn {
+    background: linear-gradient(90deg, #a65cff, #ff5bbd);
+    color: white;
+    padding: 11px 17px;
+    border-radius: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* FEATURE GRID */
+
+.features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.feature {
+    background: linear-gradient(145deg, #291849, #1b1033);
+    border: 1px solid #ffffff15;
+    border-radius: 19px;
+    padding: 18px 15px;
+    transition: 0.2s;
+}
+
+.feature:active {
+    transform: scale(.96);
+}
+
+.feature-icon {
+    font-size: 28px;
+    margin-bottom: 9px;
+}
+
+.feature h4 {
+    font-size: 16px;
+}
+
+.feature p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* REFERRAL */
+
+.referral-card {
+    background: linear-gradient(120deg, #42206e, #702d80);
+    padding: 20px;
+    border-radius: 21px;
+    border: 1px solid #d17aff45;
+}
+
+.referral-card p {
+    color: #e2c9ff;
+    font-size: 13px;
+    margin: 5px 0 14px;
+}
+
+.referral-link {
+    display: flex;
+    gap: 8px;
+}
+
+.referral-link input {
+    min-width: 0;
+    width: 100%;
+    background: #160d2c;
+    color: white;
+    border: 1px solid #ffffff25;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 11px;
+}
+
+.copy-btn {
+    background: linear-gradient(90deg, #a65cff, #ff55bd);
+    color: white;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* TRANSACTIONS */
+
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.transaction {
+    background: #ffffff0c;
+    border: 1px solid #ffffff12;
+    padding: 14px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.transaction small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.transaction strong {
+    font-family: Manrope, sans-serif;
+}
+
+.positive {
+    color: var(--green);
+}
+
+.negative {
+    color: #ff7777;
+}
+
+/* PAGES */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* WALLET */
+
+.wallet-box {
+    background: #ffffff0c;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #ffffff15;
+}
+
+.wallet-box label {
+    display: block;
+    margin: 12px 0 5px;
+    color: var(--muted);
+}
+
+.wallet-box input,
+.wallet-box select {
+    width: 100%;
+    background: #130b28;
+    color: white;
+    border: 1px solid #ffffff22;
+    border-radius: 12px;
+    padding: 13px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 13px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #9655ff, #ff55bd);
+    margin-top: 17px;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 520px;
+    margin: auto;
+    background: #190e30ee;
+    backdrop-filter: blur(20px);
+    border-top: 1px solid #ffffff18;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+    z-index: 10;
+}
+
+.nav-item {
+    color: #a99abb;
+    background: none;
+    font-size: 11px;
+    text-align: center;
+}
+
+.nav-item span {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 2px;
+}
+
+.nav-item.active {
+    color: #d69aff;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 90px;
+    transform: translateX(-50%);
+    background: #ffffff;
+    color: #21133f;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 13px;
+    display: none;
+    z-index: 30;
+    width: max-content;
+    max-width: 90%;
+}
+
+.loading {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px;
+    font-size: 14px;
+}
+
 </style>
 </head>
 
 <body>
-<header class="header">
- <div class="top">
-  <div class="logo">💎 Nexa<span>Earn</span></div>
-  <div class="avatar">👤</div>
- </div>
- <div class="welcome">WELCOME TO YOUR EARNING SPACE</div>
- <div class="greeting" id="greeting">Hello, Member! 👋</div>
- <div class="balance">
-  <div class="balance-label">TOTAL AVAILABLE BALANCE</div>
-  <div class="amount" id="balance">৳ 0.00</div>
-  <div class="balance-bottom"><small>💎 Your earning wallet</small><span class="tag">BDT ৳</span></div>
-  <div class="balance-actions">
-   <button onclick="showPage('wallet')">💳 My Wallet</button>
-   <button onclick="showPage('wallet')">💸 Withdraw</button>
-  </div>
- </div>
-</header>
 
-<main class="container">
+<div class="container">
 
-<section class="page active" id="home">
- <div class="section-title">📊 Account Overview <small>My statistics</small></div>
- <div class="stats">
-  <div class="card"><div class="stat-icon">💰</div><div class="stat-number" id="totalEarn">৳0.00</div><div class="stat-label">Total Earnings</div></div>
-  <div class="card"><div class="stat-icon">👥</div><div class="stat-number" id="refCount">0</div><div class="stat-label">Total Referrals</div></div>
-  <div class="card"><div class="stat-icon">📺</div><div class="stat-number">0</div><div class="stat-label">Ads Watched</div></div>
-  <div class="card"><div class="stat-icon">🎯</div><div class="stat-number">0</div><div class="stat-label">Completed Tasks</div></div>
- </div>
- <div class="banner">
-  <h3>Welcome to NexaEarn! ✨</h3>
-  <p>Explore exciting opportunities, complete tasks and collect rewards.</p>
- </div>
- <div class="section-title">⚡ Explore Features <small>Discover more</small></div>
- <div class="menus">
-  <div class="menu" onclick="showPage('earn')"><div class="menu-icon">📺</div><div class="menu-name">Watch Ads</div></div>
-  <div class="menu" onclick="showPage('games')"><div class="menu-icon">🎮</div><div class="menu-name">Games</div></div>
-  <div class="menu" onclick="showPage('mission')"><div class="menu-icon">🎯</div><div class="menu-name">Missions</div></div>
-  <div class="menu" onclick="showPage('vip')"><div class="menu-icon">👑</div><div class="menu-name">VIP Plans</div></div>
-  <div class="menu" onclick="showPage('refer')"><div class="menu-icon">👥</div><div class="menu-name">Refer</div></div>
-  <div class="menu" onclick="showPage('wallet')"><div class="menu-icon">💳</div><div class="menu-name">Wallet</div></div>
-  <div class="menu" onclick="showPage('tasks')"><div class="menu-icon">📋</div><div class="menu-name">Tasks</div></div>
-  <div class="menu" onclick="showPage('offers')"><div class="menu-icon">🎁</div><div class="menu-name">Offers</div></div>
-  <div class="menu" onclick="showPage('profile')"><div class="menu-icon">👤</div><div class="menu-name">Profile</div></div>
- </div>
-</section>
+    <!-- HEADER -->
 
-<section class="page" id="earn">
- <div class="section-title">💰 Earn Rewards</div>
- <div class="notice">🎉 Complete approved earning activities to collect rewards. Real rewards will be enabled after secure backend and ad-network integration.</div>
- <div class="item"><div class="item-left"><span class="item-icon">📺</span><div><b>Watch Advertisements</b><small>Earn from verified ad views</small></div></div><button class="primary" onclick="coming()">Open</button></div>
- <div class="item"><div class="item-left"><span class="item-icon">📋</span><div><b>Daily Tasks</b><small>Complete available activities</small></div></div><button class="primary" onclick="showPage('tasks')">View</button></div>
- <div class="item"><div class="item-left"><span class="item-icon">⭐</span><div><b>Daily Check-in</b><small>Daily reward program</small></div></div><button class="primary" onclick="coming()">Claim</button></div>
-</section>
+    <header class="header">
+        <div class="logo">NEXA<span>EARN</span></div>
+        <div class="profile" id="profileIcon">N</div>
+    </header>
 
-<section class="page" id="tasks">
- <div class="section-title">🎯 Task Center</div>
- <div class="notice">Your available tasks will appear here after admin setup.</div>
- <div class="item"><div><b>📱 Social Tasks</b><small>Follow and engage with channels</small></div><span class="tag">Soon</span></div>
- <div class="item"><div><b>🧩 Micro Jobs</b><small>Complete small jobs</small></div><span class="tag">Soon</span></div>
-</section>
 
-<section class="page" id="games">
- <div class="section-title">🎮 Games Arena</div>
- <div class="menus">
-  <div class="menu" onclick="coming()"><div class="menu-icon">🎡</div><div class="menu-name">Lucky Spin</div></div>
-  <div class="menu" onclick="coming()"><div class="menu-icon">🎲</div><div class="menu-name">Lucky Dice</div></div>
-  <div class="menu" onclick="coming()"><div class="menu-icon">🎁</div><div class="menu-name">Scratch Card</div></div>
-  <div class="menu" onclick="coming()"><div class="menu-icon">🧩</div><div class="menu-name">Puzzle</div></div>
-  <div class="menu" onclick="coming()"><div class="menu-icon">🔢</div><div class="menu-name">Number Game</div></div>
-  <div class="menu" onclick="coming()"><div class="menu-icon">🍉</div><div class="menu-name">Fruit Game</div></div>
- </div>
-</section>
+    <!-- HOME PAGE -->
 
-<section class="page" id="mission">
- <div class="section-title">🏆 Missions & Goals</div>
- <div class="item"><b>📺 Watch 5 Ads</b><span class="tag">0/5</span></div>
- <div class="item"><b>👥 Invite 3 Friends</b><span class="tag">0/3</span></div>
- <div class="item"><b>⭐ Daily Check-in</b><span class="tag">Pending</span></div>
-</section>
+    <section class="page active" id="homePage">
 
-<section class="page" id="vip">
- <div class="section-title">👑 VIP Membership</div>
- <div class="card">
-  <span class="tag">PREMIUM CLUB</span>
-  <h2>💎 NexaEarn VIP</h2>
-  <p style="color:var(--muted);font-size:12px;line-height:1.7">Exclusive membership, premium activities and special benefits.</p>
-  <button class="primary" onclick="coming()">Explore VIP Plans</button>
- </div>
-</section>
+        <div class="welcome">
+            <small>Welcome to your earning space 👋</small>
+            <h2 id="welcomeName">Loading...</h2>
+        </div>
 
-<section class="page" id="offers">
- <div class="section-title">🎁 Special Offers</div>
- <div class="card"><h3>✨ Coming Soon</h3><p style="color:var(--muted);font-size:12px">Exciting offers and promotions will appear here.</p></div>
-</section>
+        <div class="balance-card">
 
-<section class="page" id="refer">
- <div class="section-title">👥 Refer & Earn</div>
- <div class="card">
-  <h3>Invite Your Friends! 🚀</h3>
-  <p style="font-size:12px;color:var(--muted)">Share your referral link and earn eligible bonuses.</p>
-  <input class="input" id="refLink" value="Referral link will appear after login" readonly>
-  <button class="primary" onclick="copyReferral()">📋 Copy Referral Link</button>
- </div>
-</section>
+            <div class="balance-label">TOTAL AVAILABLE BALANCE</div>
 
-<section class="page" id="wallet">
- <div class="section-title">💳 My Wallet</div>
- <div class="card">
-  <small style="color:var(--muted)">AVAILABLE BALANCE</small>
-  <h1 id="walletBalance">৳ 0.00</h1>
-  <span class="tag">Bangladesh Taka</span>
- </div>
- <div class="section-title">🇧🇩 Withdrawal Methods</div>
- <div class="item"><b>🟣 bKash</b><span class="tag">Available soon</span></div>
- <div class="item"><b>🟠 Nagad</b><span class="tag">Available soon</span></div>
- <div class="item"><b>🔵 Rocket</b><span class="tag">Available soon</span></div>
- <div class="notice">Withdrawal will be enabled after secure balance, database and admin approval integration.</div>
-</section>
+            <div class="balance" id="balance">৳0.00</div>
 
-<section class="page" id="profile">
- <div class="section-title">👤 My Profile</div>
- <div class="card profile-card">
-  <div class="profile-avatar">👤</div>
-  <h2 id="username">NexaEarn Member</h2>
-  <p id="userid" style="color:var(--muted);font-size:11px">Telegram account not connected</p>
-  <hr style="border-color:#ffffff18;margin:20px 0">
-  <p>💎 NexaEarn Member</p>
-  <p style="color:var(--muted);font-size:11px">Your earning journey starts here.</p>
- </div>
-</section>
+            <div class="balance-bottom">
 
-</main>
+                <div>
+                    <small>Total Earnings</small>
+                    <strong id="totalEarned">৳0.00</strong>
+                </div>
 
-<nav class="bottom">
- <button class="nav active" data-page="home" onclick="showPage('home',this)"><span>🏠</span>Home</button>
- <button class="nav" data-page="earn" onclick="showPage('earn',this)"><span>💰</span>Earn</button>
- <button class="nav" data-page="games" onclick="showPage('games',this)"><span>🎮</span>Games</button>
- <button class="nav" data-page="wallet" onclick="showPage('wallet',this)"><span>💳</span>Wallet</button>
- <button class="nav" data-page="profile" onclick="showPage('profile',this)"><span>👤</span>Profile</button>
+                <div>
+                    <small>Account Status</small>
+                    <strong>Active ✨</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <small>Total Referrals</small>
+                <h3 id="referralCount">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💎</div>
+                <small>Reward Currency</small>
+                <h3>BDT</h3>
+            </div>
+
+        </div>
+
+
+        <div class="daily-card">
+
+            <div>
+                <h3>🎁 Daily Bonus</h3>
+                <p>প্রতিদিন লগইন করে বোনাস সংগ্রহ করো।</p>
+            </div>
+
+            <button class="claim-btn" onclick="claimDailyBonus()">
+                Claim Now
+            </button>
+
+        </div>
+
+
+        <div class="section-title">
+            <h3>Explore & Earn</h3>
+            <span>NexaEarn</span>
+        </div>
+
+
+        <div class="features">
+
+            <div class="feature" onclick="showPage('tasksPage',this)">
+                <div class="feature-icon">📺</div>
+                <h4>Watch Ads</h4>
+                <p>Watch & Earn Rewards</p>
+            </div>
+
+            <div class="feature" onclick="showPage('tasksPage',this)">
+                <div class="feature-icon">🎯</div>
+                <h4>Daily Tasks</h4>
+                <p>Complete Tasks</p>
+            </div>
+
+            <div class="feature" onclick="showPage('tasksPage',this)">
+                <div class="feature-icon">🎮</div>
+                <h4>Games</h4>
+                <p>Play & Earn</p>
+            </div>
+
+            <div class="feature" onclick="showPage('referralPage',this)">
+                <div class="feature-icon">👥</div>
+                <h4>Refer Friends</h4>
+                <p>Invite & Get Rewards</p>
+            </div>
+
+            <div class="feature" onclick="showPage('walletPage',this)">
+                <div class="feature-icon">💳</div>
+                <h4>Withdraw</h4>
+                <p>Cash Out Your Earnings</p>
+            </div>
+
+            <div class="feature" onclick="showPage('historyPage',this)">
+                <div class="feature-icon">📜</div>
+                <h4>History</h4>
+                <p>All Transactions</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WALLET PAGE -->
+
+    <section class="page" id="walletPage">
+
+        <div class="section-title">
+            <h3>💳 My Wallet</h3>
+        </div>
+
+        <div class="wallet-box">
+
+            <small>Available Balance</small>
+
+            <h2 id="walletBalance">৳0.00</h2>
+
+            <label>Withdrawal Amount (৳)</label>
+
+            <input
+                type="number"
+                id="withdrawAmount"
+                placeholder="Enter amount"
+                min="1"
+            >
+
+            <label>Payment Method</label>
+
+            <select id="withdrawMethod">
+                <option value="bKash">bKash</option>
+                <option value="Nagad">Nagad</option>
+                <option value="Rocket">Rocket</option>
+            </select>
+
+            <label>Account Number</label>
+
+            <input
+                type="text"
+                id="accountNumber"
+                placeholder="01XXXXXXXXX"
+            >
+
+            <button class="primary-btn" onclick="submitWithdraw()">
+                Submit Withdrawal Request
+            </button>
+
+        </div>
+
+        <div class="empty">
+            আপনার Withdrawal Request Admin যাচাই করবেন।
+        </div>
+
+    </section>
+
+
+    <!-- REFERRAL PAGE -->
+
+    <section class="page" id="referralPage">
+
+        <div class="section-title">
+            <h3>👥 Referral Program</h3>
+        </div>
+
+        <div class="referral-card">
+
+            <h2>Invite Friends & Earn 💎</h2>
+
+            <p>
+                বন্ধুদের NexaEarn-এ আমন্ত্রণ জানাও।
+                রেফারেল বোনাস সেটিংস অনুযায়ী যোগ হবে।
+            </p>
+
+            <div class="referral-link">
+
+                <input
+                    id="referralLink"
+                    readonly
+                    value="Loading..."
+                >
+
+                <button class="copy-btn" onclick="copyReferral()">
+                    Copy
+                </button>
+
+            </div>
+
+            <br>
+
+            <h3>
+                Total Referrals:
+                <span id="referralPageCount">0</span>
+            </h3>
+
+        </div>
+
+    </section>
+
+
+    <!-- HISTORY PAGE -->
+
+    <section class="page" id="historyPage">
+
+        <div class="section-title">
+            <h3>📜 Transaction History</h3>
+        </div>
+
+        <div class="transaction-list" id="transactionList">
+
+            <div class="loading">Loading transactions...</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TASKS PAGE -->
+
+    <section class="page" id="tasksPage">
+
+        <div class="section-title">
+            <h3>🎯 Earning Center</h3>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📺</div>
+            <h4>Watch Advertisements</h4>
+            <p>Advertisement earning system is being configured.</p>
+        </div>
+
+        <br>
+
+        <div class="feature">
+            <div class="feature-icon">🎯</div>
+            <h4>Complete Tasks</h4>
+            <p>Task earning system is coming soon.</p>
+        </div>
+
+        <br>
+
+        <div class="feature">
+            <div class="feature-icon">🎮</div>
+            <h4>Play Games</h4>
+            <p>Gaming rewards are coming soon.</p>
+        </div>
+
+        <br>
+
+        <div class="feature">
+            <div class="feature-icon">👑</div>
+            <h4>VIP Membership</h4>
+            <p>VIP packages will be available soon.</p>
+        </div>
+
+    </section>
+
+
+    <!-- PROFILE PAGE -->
+
+    <section class="page" id="profilePage">
+
+        <div class="section-title">
+            <h3>👤 My Profile</h3>
+        </div>
+
+        <div class="wallet-box">
+
+            <h2 id="profileName">User</h2>
+
+            <br>
+
+            <p>Telegram ID</p>
+            <strong id="telegramId">-</strong>
+
+            <br><br>
+
+            <p>Username</p>
+            <strong id="telegramUsername">-</strong>
+
+            <br><br>
+
+            <p>Referral Code</p>
+            <strong id="profileReferral">-</strong>
+
+            <br><br>
+
+            <p>Account Balance</p>
+            <strong id="profileBalance">৳0.00</strong>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <button class="nav-item active" onclick="showPage('homePage',this)">
+        <span>🏠</span>
+        Home
+    </button>
+
+    <button class="nav-item" onclick="showPage('tasksPage',this)">
+        <span>🎯</span>
+        Earn
+    </button>
+
+    <button class="nav-item" onclick="showPage('walletPage',this)">
+        <span>💳</span>
+        Wallet
+    </button>
+
+    <button class="nav-item" onclick="showPage('historyPage',this)">
+        <span>📜</span>
+        History
+    </button>
+
+    <button class="nav-item" onclick="showPage('profilePage',this)">
+        <span>👤</span>
+        Profile
+    </button>
+
 </nav>
 
+
+<div class="toast" id="toast"></div>
+
+
 <script>
-const tg=window.Telegram?.WebApp;
-if(tg){
- tg.ready();
- tg.expand();
- const u=tg.initDataUnsafe?.user;
- if(u){
-  document.getElementById('username').textContent=u.first_name||'NexaEarn Member';
-  document.getElementById('greeting').textContent='Hello, '+(u.first_name||'Member')+'! 👋';
-  document.getElementById('userid').textContent='Telegram ID: '+u.id;
- }
+
+// =====================================
+// CONFIGURATION
+// =====================================
+
+const API_URL = "https://nexaearn-miniapp-1.onrender.com";
+
+const BOT_USERNAME = "nexaearn_bot00";
+
+const tg = window.Telegram?.WebApp;
+
+let initData = "";
+
+let currentUser = null;
+
+
+// =====================================
+// TELEGRAM INITIALIZATION
+// =====================================
+
+if (tg) {
+
+    tg.ready();
+
+    tg.expand();
+
+    initData = tg.initData || "";
+
 }
-function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const page=document.getElementById(id);
- if(page)page.classList.add('active');
- document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
- const nav=document.querySelector('.nav[data-page="'+id+'"]');
- if(nav)nav.classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
+
+
+// =====================================
+// HELPERS
+// =====================================
+
+function money(value) {
+
+    return "৳" + Number(value || 0).toFixed(2);
+
 }
-function coming(){
- alert('This feature will be activated after backend integration.');
+
+
+function toast(message) {
+
+    const box = document.getElementById("toast");
+
+    box.innerText = message;
+
+    box.style.display = "block";
+
+    setTimeout(() => {
+
+        box.style.display = "none";
+
+    }, 2500);
+
 }
-function copyReferral(){
- const input=document.getElementById('refLink');
- if(navigator.clipboard){
-  navigator.clipboard.writeText(input.value)
-   .then(()=>alert('Copied!'))
-   .catch(()=>alert(input.value));
- }else alert(input.value);
+
+
+async function api(path, body = null) {
+
+    const options = {
+        method: body ? "POST" : "GET",
+        headers: {
+            "Content-Type": "application/json"
+        }
+    };
+
+    if (body) {
+
+        options.body = JSON.stringify(body);
+
+    }
+
+    const response = await fetch(API_URL + path, options);
+
+    const result = await response.json();
+
+    if (!response.ok) {
+
+        throw new Error(result.detail || "Something went wrong");
+
+    }
+
+    return result;
+
 }
+
+
+// =====================================
+// LOGIN
+// =====================================
+
+async function login() {
+
+    if (!tg || !initData) {
+
+        document.getElementById("welcomeName").innerText =
+            "Telegram App থেকে প্রবেশ করুন";
+
+        toast("Telegram Mini App-এর মাধ্যমে Login করুন");
+
+        return;
+
+    }
+
+    try {
+
+        const referralCode = tg.initDataUnsafe?.start_param || null;
+
+        const result = await api("/api/auth/telegram", {
+
+            initData: initData,
+
+            referral_code: referralCode
+
+        });
+
+        currentUser = result.user;
+
+        updateDashboard(currentUser);
+
+        loadTransactions();
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        toast(error.message);
+
+        document.getElementById("welcomeName").innerText =
+            "Login failed";
+
+    }
+
+}
+
+
+// =====================================
+// DASHBOARD UPDATE
+// =====================================
+
+function updateDashboard(user) {
+
+    if (!user) return;
+
+    const name = user.first_name || "NexaEarn User";
+
+    document.getElementById("welcomeName").innerText =
+        "Hello, " + name + " 👋";
+
+    document.getElementById("profileName").innerText = name;
+
+    document.getElementById("profileIcon").innerText =
+        name.charAt(0).toUpperCase();
+
+    document.getElementById("balance").innerText =
+        money(user.balance);
+
+    document.getElementById("walletBalance").innerText =
+        money(user.balance);
+
+    document.getElementById("profileBalance").innerText =
+        money(user.balance);
+
+    document.getElementById("totalEarned").innerText =
+        money(user.total_earned);
+
+    document.getElementById("referralCount").innerText =
+        user.referrals_count || 0;
+
+    document.getElementById("referralPageCount").innerText =
+        user.referrals_count || 0;
+
+    document.getElementById("telegramId").innerText =
+        user.telegram_id;
+
+    document.getElementById("telegramUsername").innerText =
+        user.username ? "@" + user.username : "Not set";
+
+    document.getElementById("profileReferral").innerText =
+        user.referral_code || "-";
+
+    const link =
+        "https://t.me/" + BOT_USERNAME +
+        "?startapp=" + user.referral_code;
+
+    document.getElementById("referralLink").value = link;
+
+}
+
+
+// =====================================
+// REFRESH USER DATA
+// =====================================
+
+async function refreshUser() {
+
+    if (!initData) return;
+
+    try {
+
+        const result = await api("/api/user/summary", {
+
+            initData: initData
+
+        });
+
+        currentUser = result.user;
+
+        updateDashboard(currentUser);
+
+    }
+
+    catch (error) {
+
+        toast(error.message);
+
+    }
+
+}
+
+
+// =====================================
+// DAILY BONUS
+// =====================================
+
+async function claimDailyBonus() {
+
+    if (!initData) {
+
+        toast("Telegram Login প্রয়োজন");
+
+        return;
+
+    }
+
+    try {
+
+        const result = await api("/api/bonus/daily", {
+
+            initData: initData
+
+        });
+
+        toast("অভিনন্দন! " + money(result.bonus) + " পেয়েছো 🎉");
+
+        await refreshUser();
+
+        await loadTransactions();
+
+    }
+
+    catch (error) {
+
+        toast(error.message);
+
+    }
+
+}
+
+
+// =====================================
+// TRANSACTION HISTORY
+// =====================================
+
+async function loadTransactions() {
+
+    if (!initData) return;
+
+    const list = document.getElementById("transactionList");
+
+    try {
+
+        const result = await api("/api/user/transactions", {
+
+            initData: initData
+
+        });
+
+        list.innerHTML = "";
+
+        if (!result.transactions.length) {
+
+            list.innerHTML =
+                '<div class="empty">কোনো Transaction পাওয়া যায়নি।</div>';
+
+            return;
+
+        }
+
+        result.transactions.forEach(item => {
+
+            const amount = Number(item.amount);
+
+            const positive = amount >= 0;
+
+            const date = item.created_at
+                ? new Date(item.created_at).toLocaleString("en-BD")
+                : "";
+
+            const row = document.createElement("div");
+
+            row.className = "transaction";
+
+            const left = document.createElement("div");
+
+            const title = document.createElement("strong");
+
+            title.textContent = item.type.replaceAll("_", " ");
+
+            const dateText = document.createElement("small");
+
+            dateText.textContent = date;
+
+            left.appendChild(title);
+
+            left.appendChild(document.createElement("br"));
+
+            left.appendChild(dateText);
+
+            const right = document.createElement("strong");
+
+            right.className = positive ? "positive" : "negative";
+
+            right.textContent =
+                (positive ? "+" : "") + money(amount);
+
+            row.appendChild(left);
+
+            row.appendChild(right);
+
+            list.appendChild(row);
+
+        });
+
+    }
+
+    catch (error) {
+
+        list.innerHTML =
+            '<div class="empty">Transaction load করা যায়নি।</div>';
+
+    }
+
+}
+
+
+// =====================================
+// WITHDRAW
+// =====================================
+
+async function submitWithdraw() {
+
+    if (!initData) {
+
+        toast("Telegram Login প্রয়োজন");
+
+        return;
+
+    }
+
+    const amount = Number(
+        document.getElementById("withdrawAmount").value
+    );
+
+    const method =
+        document.getElementById("withdrawMethod").value;
+
+    const account =
+        document.getElementById("accountNumber").value.trim();
+
+    if (!amount || amount <= 0) {
+
+        toast("সঠিক Amount লিখুন");
+
+        return;
+
+    }
+
+    if (account.length < 5) {
+
+        toast("সঠিক Account Number লিখুন");
+
+        return;
+
+    }
+
+    try {
+
+        const result = await api("/api/withdraw", {
+
+            initData: initData,
+
+            amount: amount,
+
+            method: method,
+
+            account_number: account
+
+        });
+
+        toast("Withdrawal Request সফল হয়েছে!");
+
+        document.getElementById("withdrawAmount").value = "";
+
+        document.getElementById("accountNumber").value = "";
+
+        await refreshUser();
+
+        await loadTransactions();
+
+    }
+
+    catch (error) {
+
+        toast(error.message);
+
+    }
+
+}
+
+
+// =====================================
+// COPY REFERRAL
+// =====================================
+
+async function copyReferral() {
+
+    const input = document.getElementById("referralLink");
+
+    try {
+
+        await navigator.clipboard.writeText(input.value);
+
+        toast("Referral Link copied!");
+
+    }
+
+    catch (error) {
+
+        input.select();
+
+        document.execCommand("copy");
+
+        toast("Referral Link copied!");
+
+    }
+
+}
+
+
+// =====================================
+// PAGE NAVIGATION
+// =====================================
+
+function showPage(pageId, button) {
+
+    document.querySelectorAll(".page").forEach(page => {
+
+        page.classList.remove("active");
+
+    });
+
+    const target = document.getElementById(pageId);
+
+    if (target) {
+
+        target.classList.add("active");
+
+    }
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+
+        item.classList.remove("active");
+
+    });
+
+    if (button && button.classList.contains("nav-item")) {
+
+        button.classList.add("active");
+
+    }
+
+    if (pageId === "historyPage") {
+
+        loadTransactions();
+
+    }
+
+    if (pageId === "walletPage") {
+
+        refreshUser();
+
+    }
+
+}
+
+
+// =====================================
+// START APP
+// =====================================
+
+login();
+
 </script>
+
 </body>
 </html>
