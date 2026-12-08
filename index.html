@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexaEarn - Earn Rewards</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f5fa;
+ color:#24233b;
+ padding-bottom:85px
+}
+.header{
+ background:linear-gradient(135deg,#7029c7,#e044a5);
+ color:white;
+ padding:22px 18px;
+ border-radius:0 0 25px 25px;
+}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}
+.avatar{
+ background:white;color:#a02cc5;
+ width:43px;height:43px;border-radius:50%;
+ display:grid;place-items:center;font-size:22px
+}
+.welcome{margin-top:20px;font-size:14px}
+.balance{
+ margin-top:15px;
+ background:#ffffff20;
+ border:1px solid #ffffff40;
+ border-radius:16px;
+ padding:17px;
+}
+.balance small{opacity:.9}
+.amount{font-size:30px;font-weight:bold;margin:8px 0}
+.actions{display:flex;gap:10px;margin-top:15px}
+.actions button{
+ flex:1;padding:12px;border:0;border-radius:10px;
+ background:white;color:#7928b9;font-weight:bold
+}
+.container{padding:16px}
+.section-title{
+ font-size:18px;font-weight:bold;margin:20px 0 13px
+}
+.stats{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+}
+.card{
+ background:white;border-radius:15px;
+ padding:16px;box-shadow:0 3px 12px #00000008;
+}
+.stat-icon{font-size:25px}
+.stat-number{font-size:20px;font-weight:bold;margin-top:8px}
+.menus{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px
+}
+.menu{
+ background:white;border-radius:14px;padding:16px 5px;
+ text-align:center;box-shadow:0 3px 12px #00000008;
+ cursor:pointer
+}
+.menu-icon{font-size:27px}
+.menu-name{font-size:12px;font-weight:bold;margin-top:9px}
+.banner{
+ background:linear-gradient(120deg,#7029c7,#e044a5);
+ color:white;padding:22px;border-radius:16px;margin-top:18px
+}
+.banner h3{margin:0 0 8px}
+.page{display:none}
+.page.active{display:block}
+.item{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:15px;background:white;border-radius:13px;
+ margin-bottom:10px
+}
+.item-left{display:flex;gap:12px;align-items:center}
+.icon{font-size:24px}
+.primary{
+ border:0;background:linear-gradient(120deg,#742bc6,#e044a5);
+ color:white;padding:11px 17px;border-radius:10px;
+ font-weight:bold
+}
+.input{
+ width:100%;padding:14px;border:1px solid #ddd;
+ border-radius:10px;margin:10px 0;font-size:15px
+}
+.notice{
+ background:#fff3df;padding:13px;border-radius:12px;
+ font-size:13px;margin:12px 0
+}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;
+ background:white;display:flex;justify-content:space-around;
+ padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+ box-shadow:0 -3px 15px #00000010;z-index:10
+}
+.nav{
+ border:0;background:none;color:#888;
+ font-size:11px;display:flex;flex-direction:column;
+ align-items:center;gap:5px
+}
+.nav span{font-size:21px}
+.nav.active{color:#9b35c5;font-weight:bold}
+button{cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <div class="top">
+  <div class="logo">💎 NexaEarn</div>
+  <div class="avatar">👤</div>
+ </div>
+
+ <div class="welcome">Welcome to your earning space!</div>
+
+ <div class="balance">
+  <small>YOUR TOTAL BALANCE</small>
+  <div class="amount">৳ 0.00</div>
+  <small>Available Balance</small>
+  <div class="actions">
+   <button onclick="showPage('wallet')">💳 Wallet</button>
+   <button onclick="showPage('wallet')">💸 Withdraw</button>
+  </div>
+ </div>
+</header>
+
+<main class="container">
+
+<!-- HOME -->
+<section class="page active" id="home">
+
+ <div class="section-title">📊 Account Overview</div>
+
+ <div class="stats">
+  <div class="card">
+   <div class="stat-icon">💰</div>
+   <div class="stat-number">৳0.00</div>
+   <small>Total Earnings</small>
+  </div>
+  <div class="card">
+   <div class="stat-icon">👥</div>
+   <div class="stat-number">0</div>
+   <small>Total Referrals</small>
+  </div>
+  <div class="card">
+   <div class="stat-icon">📺</div>
+   <div class="stat-number">0</div>
+   <small>Ads Watched</small>
+  </div>
+  <div class="card">
+   <div class="stat-icon">🎯</div>
+   <div class="stat-number">0</div>
+   <small>Completed Tasks</small>
+  </div>
+ </div>
+
+ <div class="banner">
+  <h3>🎉 Welcome to NexaEarn!</h3>
+  <p>Complete tasks and explore earning opportunities.</p>
+ </div>
+
+ <div class="section-title">⚡ Quick Menu</div>
+
+ <div class="menus">
+  <div class="menu" onclick="showPage('earn')"><div class="menu-icon">📺</div><div class="menu-name">Watch Ads</div></div>
+  <div class="menu" onclick="showPage('games')"><div class="menu-icon">🎮</div><div class="menu-name">Games</div></div>
+  <div class="menu" onclick="showPage('mission')"><div class="menu-icon">🎯</div><div class="menu-name">Mission</div></div>
+  <div class="menu" onclick="showPage('vip')"><div class="menu-icon">👑</div><div class="menu-name">VIP Plan</div></div>
+  <div class="menu" onclick="showPage('refer')"><div class="menu-icon">👥</div><div class="menu-name">Refer</div></div>
+  <div class="menu" onclick="showPage('wallet')"><div class="menu-icon">💳</div><div class="menu-name">Wallet</div></div>
+  <div class="menu" onclick="showPage('earn')"><div class="menu-icon">📋</div><div class="menu-name">Tasks</div></div>
+  <div class="menu" onclick="showPage('offers')"><div class="menu-icon">🎁</div><div class="menu-name">Offers</div></div>
+  <div class="menu" onclick="showPage('profile')"><div class="menu-icon">👤</div><div class="menu-name">Profile</div></div>
+ </div>
+</section>
+
+<!-- EARN -->
+<section class="page" id="earn">
+ <div class="section-title">💰 Earn Money</div>
+ <div class="notice">Advertisement rewards will be activated after connecting an approved ad network.</div>
+ <div class="item"><div class="item-left"><span class="icon">📺</span><b>Watch Ads</b></div><button class="primary" onclick="alert('Ads are not connected yet')">Watch</button></div>
+ <div class="item"><div class="item-left"><span class="icon">📋</span><b>Available Tasks</b></div><button class="primary" onclick="alert('Tasks coming soon')">Open</button></div>
+ <div class="item"><div class="item-left"><span class="icon">💼</span><b>Job Tasks</b></div><button class="primary" onclick="alert('Jobs coming soon')">Open</button></div>
+ <div class="item"><div class="item-left"><span class="icon">⭐</span><b>Daily Check-in</b></div><button class="primary" onclick="alert('Daily rewards coming soon')">Claim</button></div>
+</section>
+
+<!-- GAMES -->
+<section class="page" id="games">
+ <div class="section-title">🎮 Games Center</div>
+ <div class="menus">
+  <div class="menu" onclick="alert('Coming soon')"><div class="menu-icon">🎡</div><div class="menu-name">Lucky Spin</div></div>
+  <div class="menu" onclick="alert('Coming soon')"><div class="menu-icon">🎲</div><div class="menu-name">Lucky Dice</div></div>
+  <div class="menu" onclick="alert('Coming soon')"><div class="menu-icon">🎁</div><div class="menu-name">Scratch Card</div></div>
+  <div class="menu" onclick="alert('Coming soon')"><div class="menu-icon">🧩</div><div class="menu-name">Puzzle</div></div>
+  <div class="menu" onclick="alert('Coming soon')"><div class="menu-icon">🔢</div><div class="menu-name">Number Guess</div></div>
+  <div class="menu" onclick="alert('Coming soon')"><div class="menu-icon">🍉</div><div class="menu-name">Fruit Game</div></div>
+ </div>
+</section>
+
+<!-- MISSION -->
+<section class="page" id="mission">
+ <div class="section-title">🎯 Missions</div>
+ <div class="item"><b>📺 Watch 5 Ads</b><span>0/5</span></div>
+ <div class="item"><b>👥 Invite 3 Friends</b><span>0/3</span></div>
+ <div class="item"><b>⭐ Daily Check-in</b><span>Pending</span></div>
+</section>
+
+<!-- VIP -->
+<section class="page" id="vip">
+ <div class="section-title">👑 VIP Membership</div>
+ <div class="card">
+  <h3>💎 VIP Packages</h3>
+  <p>Premium membership and special rewards.</p>
+  <button class="primary" onclick="alert('VIP packages coming soon')">Explore Plans</button>
+ </div>
+ <div class="section-title">📺 VIP Ads</div>
+ <div class="card">VIP advertisement packages will appear here.</div>
+</section>
+
+<!-- OFFERS -->
+<section class="page" id="offers">
+ <div class="section-title">🎁 Special Offers</div>
+ <div class="card">Special promotions and leaderboard coming soon.</div>
+</section>
+
+<!-- REFER -->
+<section class="page" id="refer">
+ <div class="section-title">👥 Refer & Earn</div>
+ <div class="card">
+  <h3>Invite Your Friends!</h3>
+  <p>Share your referral link and earn eligible bonuses.</p>
+  <input class="input" id="refLink" value="Telegram bot link will appear here" readonly>
+  <button class="primary" onclick="copyReferral()">Copy Link</button>
+ </div>
+</section>
+
+<!-- WALLET -->
+<section class="page" id="wallet">
+ <div class="section-title">💳 My Wallet</div>
+ <div class="card">
+  <small>Available Balance</small>
+  <h2>৳ 0.00</h2>
+  <p>Withdrawals will be enabled after backend integration.</p>
+ </div>
+ <div class="section-title">🇧🇩 Payment Methods</div>
+ <div class="item">🟣 bKash</div>
+ <div class="item">🟠 Nagad</div>
+ <div class="item">🔵 Rocket</div>
+ <input class="input" type="number" placeholder="Withdrawal amount">
+ <input class="input" type="tel" placeholder="Payment number">
+ <button class="primary" onclick="alert('Connect the secure backend before requesting withdrawal')">Withdraw</button>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+ <div class="section-title">👤 My Profile</div>
+ <div class="card">
+  <div style="font-size:45px">👤</div>
+  <h3 id="username">NexaEarn Member</h3>
+  <p id="userid">Telegram User ID: Not connected</p>
+  <hr>
+  <p>💰 Total Earnings: ৳0.00</p>
+  <p>👥 Referrals: 0</p>
+  <p>📋 Transaction History: Empty</p>
+ </div>
+</section>
+
+</main>
+
+<nav class="bottom">
+ <button class="nav active" data-page="home" onclick="showPage('home',this)"><span>🏠</span>Home</button>
+ <button class="nav" data-page="earn" onclick="showPage('earn',this)"><span>💰</span>Earn</button>
+ <button class="nav" data-page="games" onclick="showPage('games',this)"><span>🎮</span>Games</button>
+ <button class="nav" data-page="wallet" onclick="showPage('wallet',this)"><span>💳</span>Wallet</button>
+ <button class="nav" data-page="profile" onclick="showPage('profile',this)"><span>👤</span>Profile</button>
+</nav>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if(tg){
+ tg.ready();
+ tg.expand();
+ if(tg.initDataUnsafe?.user){
+  const u=tg.initDataUnsafe.user;
+  document.getElementById('username').textContent=
+   u.first_name || 'NexaEarn Member';
+  document.getElementById('userid').textContent=
+   'Telegram User ID: '+u.id;
+ }
+}
+
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ const nav=document.querySelector('.nav[data-page="'+id+'"]');
+ if(nav) nav.classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function copyReferral(){
+ const input=document.getElementById('refLink');
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(input.value)
+   .then(()=>alert('Copied!'))
+   .catch(()=>alert(input.value));
+ }else{
+  alert(input.value);
+ }
+}
+</script>
+
+</body>
+  </html>
