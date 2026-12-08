@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160b30">
+
+<title>NexaEarn Admin Panel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --bg: #100824;
+    --card: #21133f;
+    --purple: #a65cff;
+    --pink: #ff55bd;
+    --muted: #b7a8d3;
+    --green: #43e6a1;
+    --red: #ff7777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background:
+        radial-gradient(circle at 10% 0%, #54268a 0%, transparent 35%),
+        radial-gradient(circle at 90% 20%, #66245e 0%, transparent 30%),
+        var(--bg);
+    color: white;
+    font-family: 'Hind Siliguri', sans-serif;
+    min-height: 100vh;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 18px;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-family: Manrope;
+    font-weight: 800;
+    font-size: 23px;
+}
+
+.logo span {
+    background: linear-gradient(90deg, #b47aff, #ff65ca);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.admin-badge {
+    background: #ffffff12;
+    border: 1px solid #ffffff25;
+    padding: 8px 13px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+/* LOGIN */
+
+.login-card {
+    max-width: 420px;
+    margin: 70px auto;
+    padding: 25px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff20;
+    border-radius: 22px;
+}
+
+.login-card h2 {
+    margin-bottom: 8px;
+}
+
+.login-card p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, #35205e, #21133f);
+    border: 1px solid #ffffff17;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.stat-card small {
+    color: var(--muted);
+}
+
+.stat-card h2 {
+    font-family: Manrope;
+    font-size: 25px;
+    margin-top: 7px;
+}
+
+/* SECTIONS */
+
+.section {
+    background: #ffffff0b;
+    border: 1px solid #ffffff15;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.section h3 {
+    margin-bottom: 16px;
+    font-size: 19px;
+}
+
+/* INPUT */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.field label {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+input, select {
+    width: 100%;
+    background: #140c29;
+    border: 1px solid #ffffff20;
+    color: white;
+    padding: 12px;
+    border-radius: 11px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    border-color: var(--purple);
+}
+
+/* BUTTONS */
+
+.btn {
+    background: linear-gradient(90deg, #9655ff, #ff55bd);
+    color: white;
+    padding: 12px 17px;
+    border-radius: 11px;
+    font-weight: 700;
+    margin-top: 13px;
+}
+
+.btn-green {
+    background: #148b63;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 9px;
+}
+
+.btn-red {
+    background: #a83255;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 9px;
+}
+
+.btn-gray {
+    background: #ffffff18;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 9px;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ffffff15;
+    font-size: 13px;
+}
+
+th {
+    color: #d9b9ff;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: #ffffff15;
+    font-size: 11px;
+}
+
+.pending {
+    color: #ffd36b;
+}
+
+.approved {
+    color: var(--green);
+}
+
+.rejected {
+    color: var(--red);
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    color: #21133f;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: none;
+    font-weight: 700;
+    z-index: 99;
+    width: max-content;
+    max-width: 90%;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width:650px) {
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card h2 {
+        font-size: 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+
+        <div class="logo">
+            NEXA<span>EARN</span>
+        </div>
+
+        <div class="admin-badge">
+            🛡️ ADMIN PANEL
+        </div>
+
+    </header>
+
+
+    <!-- LOGIN -->
+
+    <div class="login-card" id="loginCard">
+
+        <h2>🔐 Admin Login</h2>
+
+        <p>
+            তোমার Render-এর ADMIN_API_KEY এখানে লিখে Login করো।
+            এটি এই HTML ফাইলে সংরক্ষিত হবে না।
+        </p>
+
+        <div class="field">
+            <label>Admin API Key</label>
+            <input
+                type="password"
+                id="adminKey"
+                placeholder="Enter secret admin key"
+                autocomplete="off"
+            >
+        </div>
+
+        <button class="btn" onclick="adminLogin()">
+            Login to Dashboard
+        </button>
+
+    </div>
+
+
+    <!-- DASHBOARD -->
+
+    <div id="dashboard" class="hidden">
+
+        <div class="header">
+            <h2>Dashboard Overview</h2>
+
+            <button class="btn-gray" onclick="logout()">
+                Logout
+            </button>
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <small>👥 Total Users</small>
+                <h2 id="totalUsers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <small>⏳ Pending Withdrawals</small>
+                <h2 id="pendingWithdrawals">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <small>💰 Total User Balance</small>
+                <h2 id="totalBalance">৳0</h2>
+            </div>
+
+        </div>
+
+
+        <!-- SETTINGS -->
+
+        <div class="section">
+
+            <h3>⚙️ Earning Settings</h3>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Referral Bonus (৳)</label>
+                    <input
+                        type="number"
+                        id="referralBonus"
+                        min="0"
+                        step="0.01"
+                        value="5"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Daily Bonus (৳)</label>
+                    <input
+                        type="number"
+                        id="dailyBonus"
+                        min="0"
+                        step="0.01"
+                        value="1"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Minimum Withdrawal (৳)</label>
+                    <input
+                        type="number"
+                        id="minWithdraw"
+                        min="0"
+                        step="0.01"
+                        value="50"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Referral System</label>
+                    <select id="referralEnabled">
+                        <option value="1">Enabled</option>
+                        <option value="0">Disabled</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Daily Bonus System</label>
+                    <select id="dailyEnabled">
+                        <option value="1">Enabled</option>
+                        <option value="0">Disabled</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button class="btn" onclick="saveSettings()">
+                Save Earning Settings
+            </button>
+
+        </div>
+
+
+        <!-- BALANCE CONTROL -->
+
+        <div class="section">
+
+            <h3>💳 User Balance Control</h3>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Telegram User ID</label>
+                    <input
+                        type="number"
+                        id="userId"
+                        placeholder="Enter Telegram ID"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Amount (৳)</label>
+                    <input
+                        type="number"
+                        id="balanceAmount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter amount"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Action</label>
+                    <select id="balanceAction">
+                        <option value="add">Add Balance</option>
+                        <option value="subtract">Remove Balance</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Reason</label>
+                    <input
+                        type="text"
+                        id="balanceNote"
+                        value="Admin balance adjustment"
+                    >
+                </div>
+
+            </div>
+
+            <button class="btn" onclick="updateBalance()">
+                Update User Balance
+            </button>
+
+        </div>
+
+
+        <!-- WITHDRAWALS -->
+
+        <div class="section">
+
+            <h3>💸 Withdrawal Management</h3>
+
+            <div class="field">
+                <label>Filter Withdrawal Status</label>
+
+                <select id="withdrawFilter" onchange="loadWithdrawals()">
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+
+            <br>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User ID</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Account</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="withdrawTable">
+
+                        <tr>
+                            <td colspan="7">Loading...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <button class="btn-gray" onclick="loadWithdrawals()">
+                Refresh Withdrawals
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+const API_URL = "https://nexaearn-miniapp-1.onrender.com";
+
+let ADMIN_KEY = "";
+
+
+/* ===================================
+   TOAST
+=================================== */
+
+function toast(message) {
+
+    const box = document.getElementById("toast");
+
+    box.innerText = message;
+
+    box.style.display = "block";
+
+    setTimeout(() => {
+
+        box.style.display = "none";
+
+    }, 3000);
+
+}
+
+
+/* ===================================
+   API REQUEST
+=================================== */
+
+async function request(path, method = "GET", body = null) {
+
+    const options = {
+
+        method: method,
+
+        headers: {
+            "Content-Type": "application/json",
+            "X-Admin-Key": ADMIN_KEY
+        }
+
+    };
+
+    if (body) {
+
+        options.body = JSON.stringify(body);
+
+    }
+
+    const response = await fetch(API_URL + path, options);
+
+    const result = await response.json();
+
+    if (!response.ok) {
+
+        throw new Error(result.detail || "API Error");
+
+    }
+
+    return result;
+
+}
+
+
+/* ===================================
+   LOGIN
+=================================== */
+
+async function adminLogin() {
+
+    const key = document.getElementById("adminKey").value.trim();
+
+    if (!key) {
+
+        toast("Admin API Key লিখুন");
+
+        return;
+
+    }
+
+    ADMIN_KEY = key;
+
+    try {
+
+        await loadOverview();
+
+        document.getElementById("loginCard").classList.add("hidden");
+
+        document.getElementById("dashboard").classList.remove("hidden");
+
+        document.getElementById("adminKey").value = "";
+
+        await loadWithdrawals();
+
+        toast("Admin Login Successful!");
+
+    }
+
+    catch (error) {
+
+        ADMIN_KEY = "";
+
+        toast(error.message);
+
+    }
+
+}
+
+
+/* ===================================
+   LOGOUT
+=================================== */
+
+function logout() {
+
+    ADMIN_KEY = "";
+
+    document.getElementById("dashboard").classList.add("hidden");
+
+    document.getElementById("loginCard").classList.remove("hidden");
+
+    toast("Logged out");
+
+}
+
+
+/* ===================================
+   OVERVIEW
+=================================== */
+
+async function loadOverview() {
+
+    const data = await request("/api/admin/overview");
+
+    document.getElementById("totalUsers").innerText =
+        data.total_users;
+
+    document.getElementById("pendingWithdrawals").innerText =
+        data.pending_withdrawals;
+
+    document.getElementById("totalBalance").innerText =
+        "৳" + Number(data.total_user_balance).toFixed(2);
+
+}
+
+
+/* ===================================
+   SAVE SETTINGS
+=================================== */
+
+async function setSetting(key, value) {
+
+    return request(
+        "/api/admin/settings",
+        "POST",
+        {
+            key: key,
+            value: String(value)
+        }
+    );
+
+}
+
+
+async function saveSettings() {
+
+    const referralBonus =
+        document.getElementById("referralBonus").value;
+
+    const dailyBonus =
+        document.getElementById("dailyBonus").value;
+
+    const minWithdraw =
+        document.getElementById("minWithdraw").value;
+
+    const referralEnabled =
+        document.getElementById("referralEnabled").value;
+
+    const dailyEnabled =
+        document.getElementById("dailyEnabled").value;
+
+
+    if (
+        referralBonus === "" ||
+        dailyBonus === "" ||
+        minWithdraw === ""
+    ) {
+
+        toast("সব Amount পূরণ করুন");
+
+        return;
+
+    }
+
+    try {
+
+        await setSetting("referral_bonus", referralBonus);
+
+        await setSetting("daily_bonus", dailyBonus);
+
+        await setSetting("min_withdraw", minWithdraw);
+
+        await setSetting("referral_enabled", referralEnabled);
+
+        await setSetting("daily_bonus_enabled", dailyEnabled);
+
+        toast("Settings Successfully Saved!");
+
+    }
+
+    catch (error) {
+
+        toast(error.message);
+
+    }
+
+}
+
+
+/* ===================================
+   UPDATE BALANCE
+=================================== */
+
+async function updateBalance() {
+
+    const telegramId =
+        document.getElementById("userId").value;
+
+    const amount =
+        Number(document.getElementById("balanceAmount").value);
+
+    const action =
+        document.getElementById("balanceAction").value;
+
+    const note =
+        document.getElementById("balanceNote").value.trim();
+
+
+    if (!telegramId || !amount || amount <= 0) {
+
+        toast("User ID ও সঠিক Amount লিখুন");
+
+        return;
+
+    }
+
+    try {
+
+        const result = await request(
+            "/api/admin/balance",
+            "POST",
+            {
+                telegram_id: Number(telegramId),
+                amount: amount,
+                action: action,
+                note: note || "Admin balance adjustment"
+            }
+        );
+
+        toast(result.message);
+
+        document.getElementById("balanceAmount").value = "";
+
+        await loadOverview();
+
+    }
+
+    catch (error) {
+
+        toast(error.message);
+
+    }
+
+}
+
+
+/* ===================================
+   LOAD WITHDRAWALS
+=================================== */
+
+async function loadWithdrawals() {
+
+    const status =
+        document.getElementById("withdrawFilter").value;
+
+    const table =
+        document.getElementById("withdrawTable");
+
+    table.innerHTML =
+        '<tr><td colspan="7">Loading...</td></tr>';
+
+    try {
+
+        const data = await request(
+            "/api/admin/withdrawals?status=" + status
+        );
+
+        table.innerHTML = "";
+
+        if (!data.withdrawals.length) {
+
+            table.innerHTML =
+                '<tr><td colspan="7">No withdrawals found</td></tr>';
+
+            return;
+
+        }
+
+        data.withdrawals.forEach(item => {
+
+            const row = document.createElement("tr");
+
+            const cells = [
+                item.id,
+                item.telegram_id,
+                "৳" + Number(item.amount).toFixed(2),
+                item.method,
+                item.account_number,
+                item.status
+            ];
+
+            cells.forEach((value, index) => {
+
+                const td = document.createElement("td");
+
+                td.textContent = value;
+
+                if (index === 5) {
+
+                    td.className = "status " + item.status;
+
+                }
+
+                row.appendChild(td);
+
+            });
+
+
+            const actionCell = document.createElement("td");
+
+            if (item.status === "pending") {
+
+                const approve = document.createElement("button");
+
+                approve.className = "btn-green";
+
+                approve.textContent = "Approve";
+
+                approve.onclick = () => decideWithdrawal(
+                    item.id,
+                    "approve"
+                );
+
+
+                const reject = document.createElement("button");
+
+                reject.className = "btn-red";
+
+                reject.textContent = "Reject";
+
+                reject.style.marginLeft = "5px";
+
+                reject.onclick = () => decideWithdrawal(
+                    item.id,
+                    "reject"
+                );
+
+                actionCell.appendChild(approve);
+
+                actionCell.appendChild(reject);
+
+            } else {
+
+                actionCell.textContent = "-";
+
+            }
+
+            row.appendChild(actionCell);
+
+            table.appendChild(row);
+
+        });
+
+    }
+
+    catch (error) {
+
+        table.innerHTML =
+            '<tr><td colspan="7">Error loading withdrawals</td></tr>';
+
+        toast(error.message);
+
+    }
+
+}
+
+
+/* ===================================
+   APPROVE / REJECT
+=================================== */
+
+async function decideWithdrawal(id, action) {
+
+    const message = action === "approve"
+        ? "এই Withdrawal Approve করতে চাও?"
+        : "এই Withdrawal Reject করে টাকা ফেরত দিতে চাও?";
+
+    if (!confirm(message)) return;
+
+    try {
+
+        const result = await request(
+            "/api/admin/withdrawals/" + id + "/decision",
+            "POST",
+            {
+                action: action
+            }
+        );
+
+        toast(result.message);
+
+        await loadWithdrawals();
+
+        await loadOverview();
+
+    }
+
+    catch (error) {
+
+        toast(error.message);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
