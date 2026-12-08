@@ -1,6 +1,5 @@
 fastapi
 uvicorn
-psycopg[binary]
 sqlalchemy
-python-telegram-bot
-python-dotenv
+psycopg[binary]
+pydantic
